@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- defer means: download the script now, but run it only after the page
+         has finished loading, so the elements below already exist. -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- The coloured band at the very top of the page. -->
+    <header class="page-header">
+        <div class="page-header-inner">
+            <h1>Student Management System</h1>
+            <p class="subtitle">Keep your student list organised and up to date.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ============================ ADD ============================ -->
+        <section class="card">
+            <h2>Add New Student</h2>
+
+            <form id="student-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="student-id">Student ID</label>
+                        <input type="number" id="student-id" name="id" placeholder="e.g. 101">
+                    </div>
+                    <div class="form-group">
+                        <label for="student-name">Student Name</label>
+                        <input type="text" id="student-name" name="name" placeholder="e.g. Aarav Sharma">
+                    </div>
+                </div>
+                <button type="submit">Add Student</button>
+            </form>
+        </section>
+
+        <!-- Success and error messages appear here, inside the page. It starts
+             out empty, so nothing is shown until the form is submitted. -->
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+
+        <!-- ========================== THE LIST ========================== -->
+        <section class="card">
+            <div class="section-title">
+                <h2>Your Students</h2>
+                <span id="student-count" class="count-badge">0</span>
+            </div>
+
+            <div id="student-list">
+                <table class="student-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="col-id">Student ID</th>
+                            <th scope="col" class="col-name">Student Name</th>
+                            <th scope="col" class="col-actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-rows"></tbody>
+                </table>
+
+                <!-- Shown instead of the table when there is nothing to list. -->
+                <div id="empty-state" class="empty-state" hidden>
+                    <strong id="empty-title">No students added yet.</strong>
+                    <span id="empty-hint">Use the form above to add your first student.</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
