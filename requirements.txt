@@ -1,25 +1,6 @@
 # Dependencies for the Student Management System.
-#
-# Only the packages this project actually uses are listed here. Everything
-# else they need (starlette, anyio, greenlet, click, h11, ...) is pulled in
-# automatically by these four.
-#
-# Versions are pinned to the ones this project was built and tested against,
-# so a fresh install reproduces exactly the environment that works today.
-# Tested on Python 3.14.5.
-
-# The web framework: the app, the APIRouter, the CORS middleware and the
-# static-file server all come from here. Used by main.py and students.py.
 fastapi==0.142.2
-
-# The ASGI server that actually runs the app in production. Not imported by the
-# code - it is the program that loads main:app and serves it.
-# (gunicorn is deliberately not listed: it does not run on Windows, and
-# uvicorn already does everything this app needs.)
 uvicorn==0.54.0
-
-# The database toolkit. Used by database.py, models.py and students.py.
 SQLAlchemy==2.1.2
-
-# The data-validation library. schemas.py builds the Student model on it.
 pydantic==2.13.5
+psycopg[binary]==3.3.2
