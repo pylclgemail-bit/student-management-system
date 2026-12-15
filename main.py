@@ -1,4 +1,4 @@
-"""
+""""
 Student CRUD API backed by SQLite via SQLAlchemy.
 
 main.py is now just the entry point. It creates the FastAPI app, makes sure the
@@ -65,50 +65,27 @@ app.add_middleware(
 # ---------------------------------------------------------------------------
 # 2. ATTACH THE ROUTERS
 # ---------------------------------------------------------------------------
-# include_router() copies every route registered on the APIRouter onto the main
-# app, keeping their paths, methods, status codes and documentation intact.
 app.include_router(students_router)
 
 
 # ---------------------------------------------------------------------------
 # 2. CREATE THE TABLES IF THEY DO NOT EXIST YET
 # ---------------------------------------------------------------------------
-# This single line creates any tables that don't exist yet.
-# It runs at import time: the first time, it builds students.db; after that the
-# file already has the table so nothing happens and your data is left alone.
-#
-# IMPORTANT: this has to stay BELOW the "from students import router" line at
-# the top. create_all() reads Base.metadata, and a table only lands in that
-# metadata once the class that defines it has been executed. Importing students
-# is what pulls in models.py and executes StudentRow. Move this line above that
-# import and the students table would never be created on a brand new database
-# file.
 Base.metadata.create_all(bind=engine)
 
 
 # ---------------------------------------------------------------------------
 # 3. THE ROOT ENDPOINT
 # ---------------------------------------------------------------------------
-# A tiny "is the API alive?" check. It is defined here rather than in students.py
-# because it is not about students at all.
+# Send visitors to the actual student management website.
 @app.get("/")
 def home():
-    return {"message": "Hello, Backend!"}
+    return RedirectResponse(url="/frontend/")
 
 
 # ---------------------------------------------------------------------------
 # 4. SERVE THE FRONTEND FROM THIS SERVER
 # ---------------------------------------------------------------------------
-# StaticFiles turns a folder into a set of ordinary web routes, so the browser
-# can download index.html, style.css and script.js over HTTP. html=True means
-# that asking for the folder itself serves the index.html inside it.
-#
-# Because this is registered LAST, it never gets in the way of the API routes
-# above - /students and /docs are matched before this mount is even reached.
-#
-# Register the little redirect BEFORE the mount: routes are checked in the order
-# they were added, so without it a visit to /frontend (no trailing slash) would
-# not find anything.
 @app.get("/frontend", include_in_schema=False)
 def frontend_redirect():
     return RedirectResponse(url="/frontend/")
