@@ -2,6 +2,10 @@
 
 A full-stack Student Management System built using FastAPI, SQLite, HTML, CSS, and JavaScript.
 
+## Live Demo
+
+[Open Student Management System](https://student-management-system-ximb.onrender.com)
+
 ## Features
 
 - Add students
@@ -22,10 +26,6 @@ A full-stack Student Management System built using FastAPI, SQLite, HTML, CSS, a
 - CSS
 - JavaScript
 
-## Live Demo
-
-https://YOUR-RENDER-URL.onrender.com/frontend/
-
 ## GitHub
 
 https://github.com/pylclgemail-bit/student-management-system
@@ -44,3 +44,4 @@ student-management-system/
     ├── index.html
     ├── style.css
     └── script.js
+```
